@@ -1,17 +1,19 @@
 import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
 import type { Metadata } from "next";
-import { Download, Globe, FileText, BadgeCheck, ExternalLink, PackageCheck } from "lucide-react";
-import { getBrand, getBrands, getCategories, getProducts } from "@/lib/erp";
+import { Download, Globe, FileText, BadgeCheck, ExternalLink, PackageCheck, ArrowLeft } from "lucide-react";
+import { BRANDS_ORDERED, brandCanonicalHref, getBrandMeta } from "@/lib/brands";
+import { getSystemsByBrand } from "@/data/systems";
+import { getBrandCatalogPdfUrl } from "@/lib/erp";
 import { getCmsBrandInfo, getSiteConfig } from "@/lib/cms";
 import { type BrandLinkKind } from "@/lib/brandInfo";
-import { parseIdFromParam, brandHref } from "@/lib/urls";
-import { ProductCard } from "@/components/ProductCard";
-import { CategoryTile } from "@/components/CategoryTile";
+import { parseIdFromParam } from "@/lib/urls";
+import { SystemCard } from "@/components/SystemCard";
 import { SectionHead } from "@/components/SectionHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { buildWaLink } from "@/lib/site";
-import { safeExternalUrl } from "@/lib/sanitize";
+import { safeExternalUrl, safeJsonLd } from "@/lib/sanitize";
 
 const LINK_ICON: Record<BrandLinkKind, typeof Globe> = {
   site: Globe,
@@ -24,8 +26,16 @@ export const revalidate = 300;
 type Params = { slug: string };
 
 export async function generateStaticParams() {
-  const brands = await getBrands();
-  return brands.map((b) => ({ slug: `${b.id}-${b.slug}` }));
+  return BRANDS_ORDERED.map((b) => ({ slug: `${b.erpId}-${b.slug}` }));
+}
+
+function findBrandByParam(slug: string) {
+  const id = parseIdFromParam(slug);
+  if (id !== null) {
+    const byId = BRANDS_ORDERED.find((b) => b.erpId === id);
+    if (byId) return byId;
+  }
+  return getBrandMeta(slug);
 }
 
 export async function generateMetadata({
@@ -34,13 +44,14 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const id = parseIdFromParam(slug);
-  const brand = id ? await getBrand(id) : null;
-  if (!brand) return { title: "العلامة غير موجودة" };
+  const meta = findBrandByParam(slug);
+  if (!meta) return { title: "العلامة غير موجودة" };
   return {
-    title: `منتجات ${brand.name}`,
-    description: `تصفّح منتجات ${brand.name} المتوفرة لدى نور القدس.`,
-    alternates: { canonical: brandHref(brand) },
+    title: meta.isExclusive
+      ? `${meta.name} — وكيل حصري ببني سويف (${meta.systemsCount} أنظمة)`
+      : `أنظمة ${meta.name} المعتمدة`,
+    description: meta.description,
+    alternates: { canonical: brandCanonicalHref(meta.slug) },
   };
 }
 
@@ -50,107 +61,78 @@ export default async function BrandPage({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  const id = parseIdFromParam(slug);
-  if (!id) notFound();
+  const meta = findBrandByParam(slug);
+  if (!meta) notFound();
 
-  const brand = await getBrand(id);
-  if (!brand) notFound();
+  const canonical = `${meta.erpId}-${meta.slug}`;
+  if (slug !== canonical) redirect(brandCanonicalHref(meta.slug));
 
-  const canonical = `${brand.id}-${brand.slug}`;
-  if (slug !== canonical) redirect(brandHref(brand));
-
-  const [{ data: products, meta }, allCategories, info, site] = await Promise.all([
-    getProducts({ brand_id: id, per_page: 24 }),
-    getCategories(),
-    getCmsBrandInfo(brand.slug),
+  const [info, site, rawPdfUrl] = await Promise.all([
+    getCmsBrandInfo(meta.slug),
     getSiteConfig(),
+    getBrandCatalogPdfUrl(meta.erpId),
   ]);
-  const brandCategories = allCategories.filter((c) => c.brand?.id === brand.id);
-  const isExclusive = brand.name.includes("نصار");
-  const waCfg = { number: site.whatsapp, defaultMessage: site.waDefaultMessage };
-  const waLink = () => buildWaLink(site.whatsapp, site.waDefaultMessage);
-  const safeCatalogPdfUrl = safeExternalUrl(brand.catalog_pdf_url);
+  const systems = getSystemsByBrand(meta.slug);
+  const safeCatalogPdfUrl = safeExternalUrl(rawPdfUrl);
+  const baseUrl = site.url.replace(/\/$/, "");
+  const waHref = buildWaLink(
+    site.whatsapp,
+    `السلام عليكم، أريد قائمة الأسعار والكتالوج الرسمي لأنظمة ${meta.name}.`,
+  );
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${meta.name} — نور القدس`,
+    description: meta.description,
+    url: `${baseUrl}${brandCanonicalHref(meta.slug)}`,
+    inLanguage: "ar",
+  };
 
   return (
     <main id="main" className="flex-1">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
       <div className="wrap">
         <Breadcrumb
           items={[
             { label: "الرئيسية", href: "/" },
             { label: "العلامات التجارية", href: "/brands" },
-            { label: brand.name },
+            { label: meta.name },
           ]}
         />
 
         <div className="catintro">
-          <span className="eyebrow">Brand</span>
           <h1>
-            {brand.name}
-            {isExclusive && (
+            {meta.name}
+            {meta.isExclusive ? (
               <span className="chip-gold" style={{ marginInlineStart: 12, verticalAlign: "middle" }}>
-                وكيل حصري
+                <BadgeCheck aria-hidden="true" /> {meta.badge}
+              </span>
+            ) : (
+              <span className="sysdetail-brandpill" style={{ marginInlineStart: 12, verticalAlign: "middle" }}>
+                {meta.badge}
               </span>
             )}
           </h1>
-          <p>
-            منتجات {brand.name} المتوفرة لدى نور القدس. اسأل عن السعر والتوافر لأي صنف عبر واتساب.
-          </p>
-          {safeCatalogPdfUrl && (
-            <a
-              className="btn btn--outline btn--sm"
-              style={{ marginTop: 14 }}
-              href={safeCatalogPdfUrl}
-              target={safeCatalogPdfUrl.startsWith("https://") ? "_blank" : undefined}
-              rel={safeCatalogPdfUrl.startsWith("https://") ? "noopener noreferrer" : undefined}
-            >
-              <Download aria-hidden="true" /> تحميل كتالوج {brand.name}
-            </a>
-          )}
+          <p>{meta.tagline}</p>
         </div>
 
-        {brandCategories.length > 0 && (
-          <section className="sec" style={{ paddingTop: 8 }}>
-            <SectionHead eyebrow="Categories" title={`فئات ${brand.name}`} />
-            <div className="cats">
-              {brandCategories.map((c) => (
-                <CategoryTile key={c.id} category={c} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        <div style={{ paddingBottom: 60 }}>
-          <div className="toolbar">
-            <span style={{ fontSize: 14, color: "var(--text-muted)" }}>
-              عرض <b style={{ color: "var(--ink)" }} className="num">{products.length}</b> من{" "}
-              <span className="num">{meta.total}</span> صنف
-            </span>
-          </div>
-
-          {products.length > 0 ? (
-            <div className="prods prods--3">
-              {products.map((p) => (
-                <ProductCard key={p.id} product={p} waCfg={waCfg} />
-              ))}
-            </div>
-          ) : (
-            <div className="empty">
-              <h3>لا توجد منتجات لهذه العلامة حالياً</h3>
-              <p>تواصل معنا عبر واتساب وسنساعدك.</p>
-              <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener noreferrer">
-                <WaIcon /> تواصل مع {site.name}
-              </a>
-            </div>
-          )}
-        </div>
-
-        {/* عن المصنّع — قسم ثانوي للزائر المهتم */}
+        {/* Flipped luxury layout: Manufacturer editorial brief RIGHT UNDER the hero */}
         {info && (
-          <section className="brandabout" aria-label={`عن ${brand.name}`}>
+          <section className="brandabout brandabout--top" aria-label={`عن ${meta.name}`}>
             <div className="brandabout__head">
-              <span className="benefit__ic"><PackageCheck aria-hidden="true" /></span>
+              <span className="benefit__ic">
+                {meta.isExclusive ? (
+                  <BadgeCheck aria-hidden="true" />
+                ) : (
+                  <PackageCheck aria-hidden="true" />
+                )}
+              </span>
               <div>
-                <h2>عن {brand.name}</h2>
+                <h2>عن {meta.name}</h2>
                 <span className="brandabout__tag">{info.tagline}</span>
               </div>
             </div>
@@ -171,7 +153,7 @@ export default async function BrandPage({
                 </ul>
               </div>
               <div>
-                <h3>الجودة والثقة</h3>
+                <h3>الجودة والاعتماد</h3>
                 <ul>
                   {info.quality.map((q, i) => (
                     <li key={i}>{q}</li>
@@ -180,35 +162,65 @@ export default async function BrandPage({
               </div>
             </div>
 
-            {info.links.length > 0 && (
-              <div className="brandabout__links">
-                {info.links.map((link, i) => {
-                  const safeUrl = safeExternalUrl(link.url);
-                  if (!safeUrl) return null;
-                  const Icon = LINK_ICON[link.kind];
-                  const isHttps = safeUrl.startsWith("https://");
-                  return (
-                    <a
-                      key={i}
-                      className="btn btn--outline btn--sm"
-                      href={safeUrl}
-                      target={isHttps ? "_blank" : undefined}
-                      rel={isHttps ? "noopener noreferrer" : undefined}
-                    >
-                      <Icon aria-hidden="true" /> {link.label}{" "}
-                      <ExternalLink aria-hidden="true" className="ext" />
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-
-            <p className="brandabout__note">
-              كل منتجات {brand.name} المعروضة هنا أصلية وموردة من المصنّع مباشرة عبر نور القدس.
-              {brand.catalog_pdf_url ? "" : " للكتالوجات وشهادات الجودة التفصيلية، تواصل معنا عبر واتساب."}
-            </p>
+            <div className="brandabout__links">
+              {safeCatalogPdfUrl ? (
+                <a
+                  className="btn btn--gold btn--sm"
+                  href={safeCatalogPdfUrl}
+                  target={safeCatalogPdfUrl.startsWith("https://") ? "_blank" : undefined}
+                  rel={safeCatalogPdfUrl.startsWith("https://") ? "noopener noreferrer" : undefined}
+                >
+                  <Download aria-hidden="true" /> تحميل كتالوج {meta.name} PDF
+                </a>
+              ) : (
+                <a
+                  className="btn btn--wa btn--sm"
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WaIcon /> طلب الكتالوج وقائمة الأسعار PDF
+                </a>
+              )}
+              {info.links.map((link, i) => {
+                const safeUrl = safeExternalUrl(link.url);
+                if (!safeUrl) return null;
+                const Icon = LINK_ICON[link.kind];
+                const isHttps = safeUrl.startsWith("https://");
+                return (
+                  <a
+                    key={i}
+                    className="btn btn--outline btn--sm"
+                    href={safeUrl}
+                    target={isHttps ? "_blank" : undefined}
+                    rel={isHttps ? "noopener noreferrer" : undefined}
+                  >
+                    <Icon aria-hidden="true" /> {link.label}{" "}
+                    <ExternalLink aria-hidden="true" className="ext" />
+                  </a>
+                );
+              })}
+            </div>
           </section>
         )}
+
+        {/* Curated Systems Grid (replaces 24-card imageless SKU wall) */}
+        <section className="sec" style={{ paddingTop: 10, paddingBottom: 68 }}>
+          <SectionHead
+            title={`أنظمة ${meta.name} (${systems.length})`}
+            note="اختر النظام لاستعراض مصفوفة المقاسات وإضافتها إلى حقيبة المقايسات."
+            action={
+              <Link className="btn btn--ghost" href={`/systems?brand=${meta.slug}`}>
+                عرض في الدليل الكامل <ArrowLeft aria-hidden="true" />
+              </Link>
+            }
+          />
+          <div className={`sysgrid${systems.length === 2 ? " sysgrid--home" : ""}`}>
+            {systems.map((sys) => (
+              <SystemCard key={sys.slug} system={sys} />
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   );

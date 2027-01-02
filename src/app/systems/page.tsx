@@ -7,6 +7,7 @@ import { buildWaLink } from "@/lib/site";
 import { safeJsonLd } from "@/lib/sanitize";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SystemsDirectory } from "@/components/SystemsDirectory";
+import { SystemCard } from "@/components/SystemCard";
 import { WaIcon } from "@/components/WaIcon";
 
 export const metadata: Metadata = {
@@ -87,7 +88,18 @@ export default async function SystemsPage() {
           </div>
         </div>
 
-        <Suspense fallback={<div className="skel skel--card" style={{ height: 240, marginBottom: 40 }} />}>
+        <Suspense
+          fallback={
+            <div className="sysdir">
+              <div className="sysdir__controls" style={{ minHeight: 168 }} aria-hidden="true" />
+              <div className="sysgrid">
+                {SYSTEMS.map((sys) => (
+                  <SystemCard key={sys.slug} system={sys} />
+                ))}
+              </div>
+            </div>
+          }
+        >
           <SystemsDirectory systems={SYSTEMS} />
         </Suspense>
 

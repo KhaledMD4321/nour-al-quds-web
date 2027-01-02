@@ -7,56 +7,55 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { SiteContactProvider } from "@/components/SiteContactProvider";
 import { RfqProvider } from "@/components/RfqContext";
 import { RfqTray } from "@/components/RfqTray";
-import { getCatalogByStage } from "@/lib/erp";
 import { getSiteConfig } from "@/lib/cms";
 import { site, buildWaLink } from "@/lib/site";
 
-// Alexandria — النظام كله (عناوين + متن + واجهة)
+// Alexandria — single Arabic/Latin typeface; display: optional + adjustFontFallback prevents CLS.
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
   variable: "--font-alexandria",
-  display: "swap",
+  display: "optional",
+  adjustFontFallback: true,
 });
-// IBM Plex Mono — الأكواد والأرقام
+// IBM Plex Mono — codes, standards, and diameters.
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-mono",
-  display: "swap",
+  display: "optional",
+  adjustFontFallback: true,
 });
-// ملاحظة: Kufam و Cairo كانا بيتحمّلا من غير أي استخدام فعلي —
-// اللوجو صورة مش نص، و Cairo مجرد اسم احتياطي في سلسلة الخطوط (مش محتاج تحميل).
-// حذفهما وفّر ~100KB من كل زيارة.
 
 export async function generateMetadata(): Promise<Metadata> {
   const cfg = await getSiteConfig();
   return {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `${site.fullName}`,
-    template: `%s | ${site.name}`,
-  },
-  description: cfg.description,
-  keywords: [
-    "نور القدس",
-    "أدوات صحية",
-    "سباكة",
-    "أنظمة مياه",
-    "مواسير",
-    "خلاطات",
-    "بني سويف",
-    "الواسطى",
-    "شحن لكل مصر",
-    "نصّار",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "ar_EG",
-    siteName: site.name,
-    title: site.fullName,
+    metadataBase: new URL(site.url),
+    title: {
+      default: `${site.fullName}`,
+      template: `%s | ${site.name}`,
+    },
     description: cfg.description,
-  },
-  icons: { icon: "/favicon_256.png" },
+    keywords: [
+      "نور القدس",
+      "أدوات صحية",
+      "أنظمة مياه",
+      "مواسير نصار",
+      "وكيل نصار بني سويف",
+      "بانينجر EGIC",
+      "سمارت هوم",
+      "كيسيل",
+      "ديما ثيرم",
+      "خلاطات دفن",
+      "الواسطى",
+    ],
+    openGraph: {
+      type: "website",
+      locale: "ar_EG",
+      siteName: site.name,
+      title: site.fullName,
+      description: cfg.description,
+    },
+    icons: { icon: "/favicon_256.png" },
   };
 }
 
@@ -65,7 +64,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [catalog, cfg] = await Promise.all([getCatalogByStage(), getSiteConfig()]);
+  const cfg = await getSiteConfig();
 
   return (
     <html
@@ -86,9 +85,10 @@ export default async function RootLayout({
           }}
         >
           <RfqProvider>
-            {/* أول عنصر يوصله الكيبورد — يتخطّى القائمة كلها للمحتوى مباشرة */}
-            <a className="skip-link" href="#main">تخطّي إلى المحتوى</a>
-            <Header catalog={catalog} site={cfg} />
+            <a className="skip-link" href="#main">
+              تخطّي إلى المحتوى
+            </a>
+            <Header site={cfg} />
             {children}
             <Footer />
             <WhatsAppFab href={buildWaLink(cfg.whatsapp, cfg.waDefaultMessage)} />

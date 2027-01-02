@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ClipboardList, ChevronUp, ChevronDown, Trash2, X } from "lucide-react";
 import { useRfq } from "./RfqContext";
@@ -12,6 +12,14 @@ export function RfqTray() {
   const { items, drawerOpen, setDrawerOpen, removeItem, clearAll } = useRfq();
   const contact = useSiteContact();
   const [projectNote, setProjectNote] = useState("");
+
+  useEffect(() => {
+    const active = items.length > 0;
+    document.body.classList.toggle("has-rfq-tray", active);
+    return () => {
+      document.body.classList.remove("has-rfq-tray");
+    };
+  }, [items.length]);
 
   if (items.length === 0) return null;
 
@@ -89,7 +97,7 @@ export function RfqTray() {
                     <b>{item.itemName}</b>
                     {item.diameters.length > 0 && (
                       <span className="rfqtray__dims">
-                        <bdi dir="ltr" className="num">
+                        <bdi className="num">
                           {item.diameters.join(" · ")}
                         </bdi>
                       </span>

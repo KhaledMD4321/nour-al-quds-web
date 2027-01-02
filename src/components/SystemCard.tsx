@@ -45,7 +45,7 @@ export function SystemCard({ system }: { system: ProductSystem }) {
         <div className="syscard__specs">
           <div>
             <span className="k">الأقطار / المقاسات</span>
-            <bdi className="v num" dir="ltr">
+            <bdi className="v num">
               {system.diameterRange}
             </bdi>
           </div>

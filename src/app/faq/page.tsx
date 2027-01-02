@@ -40,7 +40,6 @@ export default async function FaqPage() {
         />
 
         <div className="catintro">
-          <span className="eyebrow">FAQ</span>
           <h1>الأسئلة الشائعة</h1>
           <p>كل اللي محتاج تعرفه عن الطلب والأسعار والشحن والاستلام — بإجابات مباشرة.</p>
         </div>

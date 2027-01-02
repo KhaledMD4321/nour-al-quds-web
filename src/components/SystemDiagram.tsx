@@ -200,7 +200,7 @@ export function SystemDiagram({
         <div className="sysdiag__meta">
           {label && <span className="sysdiag__lbl">{label}</span>}
           {diameterRange && (
-            <bdi className="sysdiag__dim num" dir="ltr">
+            <bdi className="sysdiag__dim num">
               {diameterRange}
             </bdi>
           )}

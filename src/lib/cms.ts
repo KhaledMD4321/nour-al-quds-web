@@ -15,7 +15,9 @@ import { safeExternalUrl, safeHttpsUrl, sanitizePhoneHref, sanitizeWaDigits } fr
  * server-only (تُستدعى من Server Components فقط).
  */
 
-const useErp = () => process.env.DATA_SOURCE === "erp";
+const useErp = () =>
+  process.env.DATA_SOURCE === "erp" &&
+  process.env.SKIP_CMS_AT_BUILD !== "1";
 
 // ── إعدادات الموقع (بيانات التواصل والنصوص العامة) ─────────────────────────────
 
@@ -39,7 +41,10 @@ const SETTING_KEYS: Record<string, keyof SiteConfig> = {
 export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
   if (!useErp()) return site;
   try {
-    const res = await erpFetch<{ data: Record<string, string | null> }>("/content/settings");
+    const res = await erpFetch<{ data: Record<string, string | null> }>("/content/settings", {
+      timeoutMs: 2000,
+      retries: 0,
+    });
     const merged: Record<string, unknown> = { ...site };
     for (const [key, field] of Object.entries(SETTING_KEYS)) {
       const value = res.data[key];
@@ -86,7 +91,10 @@ const arabicDate = (iso: string): string =>
 export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
   if (!useErp()) return BLOG_POSTS;
   try {
-    const res = await erpFetch<{ data: CmsPost[] }>("/content/posts");
+    const res = await erpFetch<{ data: CmsPost[] }>("/content/posts", {
+      timeoutMs: 2000,
+      retries: 0,
+    });
     if (res.data.length === 0) return BLOG_POSTS;
     return res.data.map((p) => ({
       slug: p.slug,
@@ -122,7 +130,10 @@ export const getFaqs = cache(async (): Promise<(Faq & { showOnHome: boolean })[]
   const withFlag = (faqs: Faq[]) => faqs.map((f, i) => ({ ...f, showOnHome: i < 4 }));
   if (!useErp()) return withFlag(FAQS);
   try {
-    const res = await erpFetch<{ data: CmsFaq[] }>("/content/faqs");
+    const res = await erpFetch<{ data: CmsFaq[] }>("/content/faqs", {
+      timeoutMs: 2000,
+      retries: 0,
+    });
     if (res.data.length === 0) return withFlag(FAQS);
     return res.data.map((f) => ({ q: f.question, a: f.answer, showOnHome: f.show_on_home }));
   } catch {
@@ -150,7 +161,10 @@ interface CmsBrandInfo {
 const getBrandInfos = cache(async (): Promise<CmsBrandInfo[] | null> => {
   if (!useErp()) return null;
   try {
-    const res = await erpFetch<{ data: CmsBrandInfo[] }>("/content/brand-info");
+    const res = await erpFetch<{ data: CmsBrandInfo[] }>("/content/brand-info", {
+      timeoutMs: 2000,
+      retries: 0,
+    });
     return res.data.length > 0 ? res.data : null;
   } catch {
     return null;

@@ -108,7 +108,7 @@ export function EngineeringMatrix({
                                   onClick={() => toggleDim(row.id, dim, row.diameters, key)}
                                   aria-pressed={active}
                                 >
-                                  <bdi dir="ltr" className="num">
+                                  <bdi className="num">
                                     {dim}
                                   </bdi>
                                 </button>

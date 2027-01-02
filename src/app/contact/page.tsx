@@ -46,7 +46,6 @@ export default async function ContactPage() {
         <Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "تواصل معنا" }]} />
 
         <div className="catintro">
-          <span className="eyebrow">Contact</span>
           <h1>تواصل معنا</h1>
           <p>أسرع رد على واتساب — وأهلاً بيك في الفرع في أي وقت خلال مواعيد العمل.</p>
         </div>

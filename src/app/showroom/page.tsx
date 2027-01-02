@@ -11,24 +11,27 @@ import {
 } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
+import { SystemCard } from "@/components/SystemCard";
+import { getSystemsByStage } from "@/data/systems";
 import { buildWaLink } from "@/lib/site";
 import { getSiteConfig } from "@/lib/cms";
 import { safeJsonLd } from "@/lib/sanitize";
 
 export const metadata: Metadata = {
-  title: "المعرض — جهّز بيتك بأمان وبسعر الجملة",
+  title: "المعرض — أنظمة التأسيس والتشطيب المعماري للبيوت",
   description:
-    "معرض نور القدس في الواسطى بني سويف: مساعدة حقيقية في اختيار أدوات سباكة وأدوات صحية أصلية على قد ميزانيتك — في سوق مليان تقليد، اشتري وانت مطمّن.",
+    "معرض نور القدس في الواسطى بني سويف: أنظمة تأسيس أصلية وخلاطات الدفن وأغطية خزانات الدفن المعمارية من إيجيك EGIC بسعر قريب من الجملة.",
   alternates: { canonical: "/showroom" },
 };
 
 export default async function ShowroomPage() {
   const site = await getSiteConfig();
+  const finishingSystems = getSystemsByStage("تشطيب");
   const waLink = (m?: string) => buildWaLink(site.whatsapp, m ?? site.waDefaultMessage);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "معرض الأدوات الصحية وأنظمة المياه",
+    name: "معرض الأدوات الصحية وأنظمة المياه والتشطيب المعماري",
     provider: { "@type": "Organization", name: site.fullName },
     areaServed: "EG",
     audience: { "@type": "Audience", audienceType: "الأفراد وأصحاب المنازل" },
@@ -44,111 +47,131 @@ export default async function ShowroomPage() {
         <Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "المعرض" }]} />
 
         <div className="catintro">
-          <span className="eyebrow">Showroom</span>
-          <h1>معرض نور القدس — جهّز بيتك وانت مطمّن</h1>
+          <h1>معرض نور القدس — التأسيس والتشطيب بثقة</h1>
           <p>
-            بيتك بتأسسه أو بتشطبه مرة واحدة في العمر غالباً — ودورنا إنك تعمل ده صح: منتج
-            أصلي، اختيار مناسب لميزانيتك، وحد تسأله بعد ما تشتري.
+            بيتك يُؤسَّس ويُشطَّب مرة واحدة؛ نوفر لك أنظمة أصلية من المصنّعين مباشرة مع
+            استشارة فنية صادقة وأسعار قريبة من الجملة في فرعنا بـ {site.location}.
           </p>
         </div>
 
-        <article className="post" style={{ paddingTop: 0 }}>
-          <section>
-            <h2>الخدمة بالتفصيل</h2>
-            <p>
-              المعرض هو واجهة نور القدس للأفراد وأصحاب البيوت في {site.location}. سواء
-              بتأسس شقة جديدة أو بتجدد حمام أو مطبخ، هتلاقي عندنا احتياجك من مرحلة التأسيس
-              (مواسير التغذية والصرف بأنظمتها الكاملة) لمستلزمات التشطيب — وبنساعدك تظبط
-              قايمتك مع الفني بتاعك خطوة بخطوة.
-            </p>
-            <p>
-              مش من بني سويف؟ مش مشكلة — نفس الخدمة بتشتغل عن بُعد: تتصفح الكتالوج، تسأل
-              على واتساب، وطلبك يوصلك لأي محافظة.
-            </p>
-          </section>
-
-          <section>
-            <h2>ليه تشتري من عندنا؟ (الحكاية أكبر من السعر)</h2>
-            <ul className="about__points">
-              <li>
-                <ShieldCheck aria-hidden="true" />
-                <span>
-                  <b>أصلي مضمون في سوق مليان مضروب</b> — التقليد في خامات السباكة بيتدفن
-                  في الحيطة وبيبان بعد سنة بتسريب يكلّفك تكسير. إحنا وكيل نصّار الحصري
-                  وموزّع معتمد لـ EGIC وديما ثيرم: بضاعتنا من المصنع مباشرة، وبنوريك بنفسك
-                  علامات المنتج الأصلي عشان تفرق بعد كده في أي مكان.
-                </span>
-              </li>
-              <li>
-                <HeartHandshake aria-hidden="true" />
-                <span>
-                  <b>نصيحة أمينة مش «أغلى حاجة في الرف»</b> — بنسألك عن شغلك وميزانيتك
-                  الأول، وبنرشّحلك المناسب فعلاً حتى لو كان الأرخص. مصلحتنا الحقيقية إنك
-                  ترجع وتجيب معاك جيرانك، مش إنك تدفع زيادة مرة واحدة.
-                </span>
-              </li>
-              <li>
-                <Wallet aria-hidden="true" />
-                <span>
-                  <b>سعر قريب من الجملة للأفراد</b> — لأننا موزّعون في الأساس، الفرد عندنا
-                  بيشتري بمستوى أسعار التجار تقريباً. قارن بنفسك: اسأل عن أي صنف على
-                  واتساب وشوف الفرق.
-                </span>
-              </li>
-              <li>
-                <Home aria-hidden="true" />
-                <span>
-                  <b>الشقة كلها من مكان واحد</b> — بدل ما تلف على خمس محلات وتستلم من خمس
-                  أماكن، بنجمعلك التأسيس ومستلزماته في طلب واحد متناسق: نفس النظام، نفس
-                  المقاسات، ومفيش قطعة ناقصة توقف الفني.
-                </span>
-              </li>
-              <li>
-                <MessageCircleMore aria-hidden="true" />
-                <span>
-                  <b>حد تسأله بعد الشراء</b> — رقم الواتساب اللي اشتريت منه هو نفسه اللي
-                  هيرد عليك لو الفني احتاج قطعة زيادة أو عندك استفسار في التركيب. خدمة ما
-                  بعد البيع عندنا مش شعار — دي طريقة شغلنا من {site.since}.
-                </span>
-              </li>
-              <li>
-                <Store aria-hidden="true" />
-                <span>
-                  <b>معرض حقيقي تقدر تزوره</b> — مش صفحة على النت وخلاص: فرع قائم في{" "}
-                  {site.location} بمواعيد عمل ثابتة ({site.hours})، تعاين فيه بنفسك وتستلم
-                  منه طلبك من غير شحن.
-                </span>
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2>إزاي نبدأ؟</h2>
-            <p>
-              لو معاك قايمة من الفني، ابعتهالنا زي ما هي على واتساب وهنسعّرها ونظبط
-              نواقصها. ولو لسه في البداية، قولنا انت في أنهي مرحلة (تأسيس ولا تشطيب) وإيه
-              ميزانيتك التقريبية — وهنمشي معاك خطوة بخطوة.
-            </p>
-          </section>
-
-          <div className="post__cta">
+        {/* Highlighted EGIC Finishing Systems directly inside Showroom */}
+        <section style={{ marginBottom: 42 }}>
+          <div className="sechead" style={{ marginBottom: 20 }}>
             <div>
-              <b>ابدأ تجهيز بيتك النهاردة</b>
-              <span>استشارة الاختيار مجانية — على واتساب أو في المعرض.</span>
+              <h2>أنظمة التشطيب المعماري المتاحة الآن</h2>
             </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a className="btn btn--wa" href={waLink("السلام عليكم، بجهّز بيتي وحابب أستشيركم في القايمة والأسعار.")} target="_blank" rel="noopener noreferrer">
-                <WaIcon /> استشارة مجانية
-              </a>
-              <Link className="btn btn--outline" href="/contact">
-                <Store aria-hidden="true" /> زورنا في المعرض
-              </Link>
-              <Link className="btn btn--ghost" href="/distribution">
-                تاجر أو مقاول؟ شوف التوزيع <ArrowLeft aria-hidden="true" />
-              </Link>
-            </div>
+            <p>
+              خلاطات الدفن وأغطية خزانات الدفن بتشطيبات كروم وأسود مطفي وشامبين ونحاسي.
+            </p>
           </div>
-        </article>
+          <div className="sysgrid sysgrid--home">
+            {finishingSystems.map((sys) => (
+              <SystemCard key={sys.slug} system={sys} />
+            ))}
+          </div>
+        </section>
+
+        <div className="editorial-layout" style={{ paddingBottom: 64 }}>
+          <article className="editorial-main">
+            <section>
+              <h2>الخدمة بالتفصيل</h2>
+              <p>
+                المعرض هو واجهة نور القدس للأفراد وأصحاب البيوت في {site.location}. سواء كنت
+                تؤسس شقة جديدة أو تشطّب حماماً ومطبخاً عصرياً، نجمع لك مرحلة التأسيس الكاملة
+                (نصار جروب، EGIC، ديما ثيرم) مع منظومات التشطيب الحديثة من EGIC، ونساعدك على
+                مراجعة قائمة الفني بنداً بنداً.
+              </p>
+            </section>
+
+            <section>
+              <h2>لماذا يثق بنا أصحاب البيوت؟</h2>
+              <ul className="about__points">
+                <li>
+                  <ShieldCheck aria-hidden="true" />
+                  <span>
+                    <b>أصلي مضمون ضد التقليد</b> — توريد مباشر من المصنّع لأن خامات السباكة
+                    تُدفن داخل الحوائط ولا مجال فيها للمخاطرة.
+                  </span>
+                </li>
+                <li>
+                  <HeartHandshake aria-hidden="true" />
+                  <span>
+                    <b>استشارة أمينة حسب ميزانيتك</b> — نرشّح لك المنظومة الأنسب لاستخدامك
+                    الفعلي وليس الأغلى على الرف.
+                  </span>
+                </li>
+                <li>
+                  <Wallet aria-hidden="true" />
+                  <span>
+                    <b>تسعير قريب من الجملة</b> — لأننا موزّعون معتمدون في الأساس، يستفيد الفرد
+                    من نفس قوة الشراء.
+                  </span>
+                </li>
+                <li>
+                  <Home aria-hidden="true" />
+                  <span>
+                    <b>تأسيس وتشطيب الشقة من مكان واحد</b> — توافق تام بين المواسير والوصلات
+                    والأوشاش دون تشتيت بين عدة محلات.
+                  </span>
+                </li>
+                <li>
+                  <MessageCircleMore aria-hidden="true" />
+                  <span>
+                    <b>دعم مستمر بعد الشراء</b> — نفس رقم الواتساب يرد عليك للتكملة أو استفسار
+                    التركيب.
+                  </span>
+                </li>
+                <li>
+                  <Store aria-hidden="true" />
+                  <span>
+                    <b>فرع ومعرض فعلي للمعاينة</b> — {site.location} · {site.hours}.
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            <div className="post__cta">
+              <div>
+                <b>ابدأ تجهيز بيتك الآن</b>
+                <span>استشارة اختيار الأنظمة مجانية — على واتساب أو بزيارة المعرض.</span>
+              </div>
+              <div className="post__ctabtns">
+                <a
+                  className="btn btn--wa"
+                  href={waLink("السلام عليكم، بجهّز بيتي وحابب أستشيركم في أنظمة التأسيس والتشطيب.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WaIcon /> استشارة مجانية
+                </a>
+                <Link className="btn btn--outline" href="/contact">
+                  <Store aria-hidden="true" /> عنوان المعرض
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          <aside className="editorial-aside">
+            <h3>زيارة المعرض</h3>
+            <dl className="editorial-facts">
+              <div>
+                <dt>الموقع</dt>
+                <dd>{site.location}</dd>
+              </div>
+              <div>
+                <dt>المواعيد</dt>
+                <dd>{site.hours}</dd>
+              </div>
+              <div>
+                <dt>التشطيبات</dt>
+                <dd>كروم · أسود مطفي · شامبين · نحاسي</dd>
+              </div>
+            </dl>
+            <Link className="btn btn--ghost btn--full" href="/distribution">
+              تاجر أو مقاول؟ شوف التوزيع <ArrowLeft aria-hidden="true" />
+            </Link>
+          </aside>
+        </div>
       </div>
     </main>
   );

@@ -22,7 +22,6 @@ export default async function BlogIndexPage() {
         <Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "المدونة" }]} />
 
         <div className="catintro">
-          <span className="eyebrow">Blog</span>
           <h1>المدونة</h1>
           <p>أدلة عملية ونصائح من خبرة السوق — عشان تشتري صح من أول مرة.</p>
         </div>

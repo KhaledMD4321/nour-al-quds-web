@@ -947,7 +947,15 @@
   box-shadow: inset 0 0 0 1.4px rgba(255, 255, 255, 0.35);
 }
 
-/* Mobile tap target compliance for matrix chips & filters */
+/* Mobile tap target compliance & RFQ tray coexistence with floating WhatsApp FAB */
+body.has-rfq-tray {
+  padding-bottom: 84px;
+}
+body.has-rfq-tray .fab {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
 @media (max-width: 900px) {
   .fpill,
   .dimchip {

@@ -1,26 +1,27 @@
 import Link from "next/link";
 import { MapPin, Phone, Clock, Truck } from "lucide-react";
 import { WaIcon } from "./WaIcon";
-import { getBrands } from "@/lib/erp";
+import { BRANDS_ORDERED, brandCanonicalHref } from "@/lib/brands";
 import { getSiteConfig } from "@/lib/cms";
-import { brandHref } from "@/lib/urls";
 import { buildWaLink } from "@/lib/site";
 import { sanitizePhoneHref } from "@/lib/sanitize";
 
 const COMPANY_LINKS = [
+  { label: "دليل الأنظمة الهندسية", href: "/systems" },
   { label: "عن نور القدس", href: "/about" },
   { label: "العلامات التجارية", href: "/brands" },
   { label: "التوزيع والجملة", href: "/distribution" },
   { label: "المعرض", href: "/showroom" },
-  { label: "الأكثر طلباً", href: "/best-sellers" },
   { label: "المدونة", href: "/blog" },
   { label: "الأسئلة الشائعة", href: "/faq" },
   { label: "تواصل معنا", href: "/contact" },
 ];
 
 export async function Footer() {
-  const [brands, site] = await Promise.all([getBrands(), getSiteConfig()]);
-  const waLink = () => buildWaLink(site.whatsapp, site.waDefaultMessage);
+  const site = await getSiteConfig();
+  const waHref = buildWaLink(site.whatsapp, site.waDefaultMessage);
+  const telHref = sanitizePhoneHref(site.phone);
+
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -32,15 +33,20 @@ export async function Footer() {
           </div>
 
           <div>
-            <h4>المصنّعون</h4>
+            <h4>الأنظمة والمصنّعون</h4>
             <ul>
-              {brands.map((b) => (
-                <li key={b.id}>
-                  <Link href={brandHref(b)}>{b.name}</Link>
+              {BRANDS_ORDERED.map((b) => (
+                <li key={b.slug}>
+                  <Link href={brandCanonicalHref(b.slug)}>
+                    {b.isExclusive ? b.badge : b.name}
+                  </Link>
                 </li>
               ))}
               <li>
-                <Link href="/search">كل المنتجات</Link>
+                <Link href="/systems?stage=تأسيس">أنظمة التأسيس (12)</Link>
+              </li>
+              <li>
+                <Link href="/systems?stage=تشطيب">أنظمة التشطيب (2)</Link>
               </li>
             </ul>
           </div>
@@ -49,7 +55,7 @@ export async function Footer() {
             <h4>الشركة</h4>
             <ul>
               {COMPANY_LINKS.map((l) => (
-                <li key={l.label}>
+                <li key={l.href}>
                   <Link href={l.href}>{l.label}</Link>
                 </li>
               ))}
@@ -70,7 +76,7 @@ export async function Footer() {
                 </span>
               </li>
               <li>
-                <a className="ftr__row" href={`tel:${sanitizePhoneHref(site.phone)}`}>
+                <a className="ftr__row" href={`tel:${telHref}`}>
                   <Phone aria-hidden="true" />{" "}
                   <bdi className="num" dir="ltr">
                     {site.phoneDisplay}
@@ -86,7 +92,7 @@ export async function Footer() {
             <a
               className="btn btn--wa btn--full btn--sm"
               style={{ marginTop: 14 }}
-              href={waLink()}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -97,7 +103,7 @@ export async function Footer() {
 
         <div className="ftr__bot">
           <span>
-            © <span className="num">٢٠٢٦</span> {site.fullName}
+            © <bdi className="num" dir="ltr">2026</bdi> {site.fullName}
           </span>
           <span>{site.tagline}</span>
         </div>

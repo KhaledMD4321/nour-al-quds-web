@@ -148,7 +148,7 @@ export default async function SystemDetailPage({
               <div>
                 <Ruler aria-hidden="true" />
                 <span className="k">نطاق الأقطار / المقاسات</span>
-                <bdi className="v num" dir="ltr">{sys.diameterRange}</bdi>
+                <bdi className="v num">{sys.diameterRange}</bdi>
               </div>
               <div>
                 <ShieldCheck aria-hidden="true" />
