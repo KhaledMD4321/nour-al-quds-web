@@ -1,0 +1,708 @@
+{
+  "startedAt": "2027-01-02T04:47:46.635Z",
+  "base": "http://127.0.0.1:3099",
+  "checks": [
+    {
+      "viewport": "http",
+      "route": "security-headers",
+      "pass": true,
+      "missingHeaders": [],
+      "poweredBy": null,
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/products/1612-tmatm-prd-01612",
+      "pass": true,
+      "status": 410,
+      "location": "",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/products/1612-%D8%B7%D9%85%D8%A7%D8%B7%D9%85-prd-01612",
+      "pass": true,
+      "status": 410,
+      "location": "",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/products/1611-snf-tgrb-algod-prd-01611",
+      "pass": true,
+      "status": 410,
+      "location": "",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/products/100-alboly-broblyn-20",
+      "pass": true,
+      "status": 301,
+      "location": "http://localhost:3099/systems/nassar-ppr",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/categories/6-alboly-broblyn",
+      "pass": true,
+      "status": 301,
+      "location": "/systems/nassar-ppr",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/categories/23-mx",
+      "pass": true,
+      "status": 301,
+      "location": "/systems/egic-concealed-mixers",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/best-sellers",
+      "pass": true,
+      "status": 301,
+      "location": "/systems",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/search",
+      "pass": true,
+      "status": 301,
+      "location": "/systems",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/img/nsar/..%2F..%2Fpackage.json",
+      "pass": true,
+      "status": 400,
+      "location": "",
+      "issues": []
+    },
+    {
+      "viewport": "http",
+      "route": "/sitemap.xml",
+      "pass": true,
+      "urlCount": 39,
+      "bytes": 6828,
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/",
+      "loadMs": 1909,
+      "pass": true,
+      "issues": [],
+      "screenshot": "desktop-1440__home.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/about",
+      "loadMs": 719,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/brands",
+      "loadMs": 793,
+      "pass": true,
+      "issues": [],
+      "screenshot": "desktop-1440__brands.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/brands/nsar",
+      "loadMs": 840,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/showroom",
+      "loadMs": 811,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/distribution",
+      "loadMs": 844,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems",
+      "loadMs": 888,
+      "pass": true,
+      "issues": [],
+      "screenshot": "desktop-1440__systems-directory.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/blog",
+      "loadMs": 922,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/blog/feeding-vs-drainage-pipes",
+      "loadMs": 841,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/faq",
+      "loadMs": 825,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/contact",
+      "loadMs": 748,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/nassar-ppr",
+      "loadMs": 793,
+      "pass": true,
+      "issues": [],
+      "screenshot": "desktop-1440__system-nassar-ppr.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/nassar-ppr-insulated",
+      "loadMs": 749,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/nassar-drainage-white",
+      "loadMs": 721,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/nassar-drainage-gasket",
+      "loadMs": 715,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/nassar-pressure-pipes",
+      "loadMs": 682,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-banninger-ppr",
+      "loadMs": 730,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-smarthome-pvc",
+      "loadMs": 791,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-kessel-drainage",
+      "loadMs": 702,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-pumps-connectors",
+      "loadMs": 822,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-adhesives-waterproofing",
+      "loadMs": 860,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-concealed-mixers",
+      "loadMs": 725,
+      "pass": true,
+      "issues": [],
+      "screenshot": "desktop-1440__system-egic-concealed-mixers.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/egic-flush-plates",
+      "loadMs": 679,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/dimatherm-ppr-green",
+      "loadMs": 738,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "/systems/dimatherm-drainage-pvc",
+      "loadMs": 783,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "interactive-whatsapp-rfq-tray",
+      "pass": true,
+      "waHref": "https://wa.me/201000000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/",
+      "loadMs": 928,
+      "pass": true,
+      "issues": [],
+      "screenshot": "laptop-1280__home.png"
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/about",
+      "loadMs": 801,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/brands",
+      "loadMs": 768,
+      "pass": true,
+      "issues": [],
+      "screenshot": "laptop-1280__brands.png"
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/brands/nsar",
+      "loadMs": 763,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/showroom",
+      "loadMs": 822,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/distribution",
+      "loadMs": 828,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems",
+      "loadMs": 877,
+      "pass": true,
+      "issues": [],
+      "screenshot": "laptop-1280__systems-directory.png"
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/blog",
+      "loadMs": 823,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/blog/feeding-vs-drainage-pipes",
+      "loadMs": 830,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/faq",
+      "loadMs": 689,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/contact",
+      "loadMs": 837,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/nassar-ppr",
+      "loadMs": 845,
+      "pass": true,
+      "issues": [],
+      "screenshot": "laptop-1280__system-nassar-ppr.png"
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/nassar-ppr-insulated",
+      "loadMs": 741,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/nassar-drainage-white",
+      "loadMs": 874,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/nassar-drainage-gasket",
+      "loadMs": 873,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/nassar-pressure-pipes",
+      "loadMs": 752,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-banninger-ppr",
+      "loadMs": 837,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-smarthome-pvc",
+      "loadMs": 775,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-kessel-drainage",
+      "loadMs": 734,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-pumps-connectors",
+      "loadMs": 748,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-adhesives-waterproofing",
+      "loadMs": 872,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-concealed-mixers",
+      "loadMs": 849,
+      "pass": true,
+      "issues": [],
+      "screenshot": "laptop-1280__system-egic-concealed-mixers.png"
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/egic-flush-plates",
+      "loadMs": 726,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/dimatherm-ppr-green",
+      "loadMs": 790,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "laptop-1280",
+      "route": "/systems/dimatherm-drainage-pvc",
+      "loadMs": 709,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/",
+      "loadMs": 753,
+      "pass": true,
+      "issues": [],
+      "screenshot": "mobile-390__home.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/about",
+      "loadMs": 584,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/brands",
+      "loadMs": 628,
+      "pass": true,
+      "issues": [],
+      "screenshot": "mobile-390__brands.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/brands/nsar",
+      "loadMs": 616,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/showroom",
+      "loadMs": 602,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/distribution",
+      "loadMs": 579,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems",
+      "loadMs": 678,
+      "pass": true,
+      "issues": [],
+      "screenshot": "mobile-390__systems-directory.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/blog",
+      "loadMs": 599,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/blog/feeding-vs-drainage-pipes",
+      "loadMs": 660,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/faq",
+      "loadMs": 604,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/contact",
+      "loadMs": 591,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/nassar-ppr",
+      "loadMs": 630,
+      "pass": true,
+      "issues": [],
+      "screenshot": "mobile-390__system-nassar-ppr.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/nassar-ppr-insulated",
+      "loadMs": 591,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/nassar-drainage-white",
+      "loadMs": 608,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/nassar-drainage-gasket",
+      "loadMs": 714,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/nassar-pressure-pipes",
+      "loadMs": 642,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-banninger-ppr",
+      "loadMs": 658,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-smarthome-pvc",
+      "loadMs": 642,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-kessel-drainage",
+      "loadMs": 665,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-pumps-connectors",
+      "loadMs": 673,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-adhesives-waterproofing",
+      "loadMs": 678,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-concealed-mixers",
+      "loadMs": 658,
+      "pass": true,
+      "issues": [],
+      "screenshot": "mobile-390__system-egic-concealed-mixers.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/egic-flush-plates",
+      "loadMs": 609,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/dimatherm-ppr-green",
+      "loadMs": 595,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "/systems/dimatherm-drainage-pvc",
+      "loadMs": 664,
+      "pass": true,
+      "issues": [],
+      "screenshot": null
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2027-01-02T04:48:58.142Z",
+  "summary": {
+    "total": 87,
+    "passed": 87,
+    "failed": 0
+  }
+}
