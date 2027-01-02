@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
 import { FAQS, type Faq } from "@/lib/faqs";
 import { getBrandInfo, type BrandInfo, type BrandLink } from "@/lib/brandInfo";
+import { safeExternalUrl, safeHttpsUrl, sanitizePhoneHref, sanitizeWaDigits } from "@/lib/sanitize";
 
 /**
  * طبقة محتوى الـ CMS — المالك يدير المحتوى من لوحة الـ ERP، والموقع يقرأه من
@@ -42,7 +43,23 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
     const merged: Record<string, unknown> = { ...site };
     for (const [key, field] of Object.entries(SETTING_KEYS)) {
       const value = res.data[key];
-      if (typeof value === "string" && value.trim() !== "") merged[field] = value;
+      if (typeof value !== "string" || value.trim() === "") continue;
+      if (field === "mapsUrl") {
+        const safeMap = safeHttpsUrl(value);
+        if (safeMap) merged[field] = safeMap;
+        continue;
+      }
+      if (field === "whatsapp") {
+        const digits = sanitizeWaDigits(value);
+        if (digits.length >= 8) merged[field] = digits;
+        continue;
+      }
+      if (field === "phone") {
+        const cleanPhone = sanitizePhoneHref(value);
+        if (cleanPhone.replace(/\D/g, "").length >= 7) merged[field] = cleanPhone;
+        continue;
+      }
+      merged[field] = value;
     }
     return merged as SiteConfig;
   } catch {
@@ -150,6 +167,11 @@ export async function getCmsBrandInfo(slug: string): Promise<BrandInfo | null> {
     paragraphs: hit.paragraphs,
     lines: hit.lines,
     quality: hit.quality,
-    links: hit.links,
+    links: hit.links
+      .map((l) => {
+        const url = safeExternalUrl(l.url);
+        return url ? { ...l, url } : null;
+      })
+      .filter((l): l is BrandLink => l !== null),
   };
 }

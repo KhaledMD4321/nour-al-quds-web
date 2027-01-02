@@ -17,6 +17,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { buildWaLink } from "@/lib/site";
 import { getSiteConfig } from "@/lib/cms";
+import { safeJsonLd } from "@/lib/sanitize";
 
 export const metadata: Metadata = {
   title: "التوزيع والجملة — للتجار والمقاولين والفنيين",
@@ -41,7 +42,7 @@ export default async function DistributionPage() {
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb

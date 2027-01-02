@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { SiteContactProvider } from "@/components/SiteContactProvider";
 import { getCatalogByStage } from "@/lib/erp";
 import { getSiteConfig } from "@/lib/cms";
 import { site, buildWaLink } from "@/lib/site";
@@ -71,12 +72,24 @@ export default async function RootLayout({
       className={`${alexandria.variable} ${plexMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
-        {/* أول عنصر يوصله الكيبورد — يتخطّى القائمة كلها للمحتوى مباشرة */}
-        <a className="skip-link" href="#main">تخطّي إلى المحتوى</a>
-        <Header catalog={catalog} site={cfg} />
-        {children}
-        <Footer />
-        <WhatsAppFab href={buildWaLink(cfg.whatsapp, cfg.waDefaultMessage)} />
+        <SiteContactProvider
+          value={{
+            name: cfg.name,
+            fullName: cfg.fullName,
+            phone: cfg.phone,
+            phoneDisplay: cfg.phoneDisplay,
+            whatsapp: cfg.whatsapp,
+            waDefaultMessage: cfg.waDefaultMessage,
+            location: cfg.location,
+          }}
+        >
+          {/* أول عنصر يوصله الكيبورد — يتخطّى القائمة كلها للمحتوى مباشرة */}
+          <a className="skip-link" href="#main">تخطّي إلى المحتوى</a>
+          <Header catalog={catalog} site={cfg} />
+          {children}
+          <Footer />
+          <WhatsAppFab href={buildWaLink(cfg.whatsapp, cfg.waDefaultMessage)} />
+        </SiteContactProvider>
       </body>
     </html>
   );

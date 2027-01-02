@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import { Phone } from "lucide-react";
 import { WaIcon } from "@/components/WaIcon";
-import { site, waLink } from "@/lib/site";
+import { useSiteContact } from "@/components/SiteContactProvider";
+import { buildWaLink } from "@/lib/site";
+import { sanitizePhoneHref } from "@/lib/sanitize";
 
 /**
- * حدّ الخطأ للجذر — بيظهر لو فشل تحميل البيانات على بداية باردة (الـ ERP مش متاح
- * ومفيش نسخة ISR مخزّنة). على الصفحات المخزّنة، Next بيخدم النسخة القديمة تلقائياً
- * فمش بيوصل هنا. الهدف: صفحة مهذّبة على الهوية بدل صفحة مكسورة.
+ * حدّ الخطأ للجذر — يقرأ بيانات التواصل من SiteContactProvider المموَّل عبر
+ * getSiteConfig() في RootLayout، فلا يسقط إلى رقم ثابت مهجور.
  */
 export default function Error({
   error,
@@ -16,6 +18,10 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const contact = useSiteContact();
+  const waHref = buildWaLink(contact.whatsapp, contact.waDefaultMessage);
+  const telHref = sanitizePhoneHref(contact.phone);
+
   useEffect(() => {
     console.error("Catalog render error:", error);
   }, [error]);
@@ -29,9 +35,17 @@ export default function Error({
           <button className="btn btn--navy" onClick={() => reset()}>
             إعادة المحاولة
           </button>
-          <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener noreferrer">
-            <WaIcon /> تواصل مع {site.name}
+          <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
+            <WaIcon /> تواصل مع {contact.name}
           </a>
+          {telHref && (
+            <a className="btn btn--outline" href={`tel:${telHref}`}>
+              <Phone aria-hidden="true" />{" "}
+              <bdi className="num" dir="ltr">
+                {contact.phoneDisplay}
+              </bdi>
+            </a>
+          )}
         </div>
       </div>
     </main>

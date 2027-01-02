@@ -12,6 +12,7 @@ import { WaIcon } from "@/components/WaIcon";
 import { SectionHead } from "@/components/SectionHead";
 import { getSiteConfig } from "@/lib/cms";
 import { buildWaLink, buildWaProductMessage } from "@/lib/site";
+import { safeJsonLd } from "@/lib/sanitize";
 import type { Availability } from "@/types/erp";
 
 export const revalidate = 300;
@@ -102,7 +103,7 @@ export default async function ProductPage({
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb

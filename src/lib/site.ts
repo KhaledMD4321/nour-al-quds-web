@@ -1,3 +1,5 @@
+import { sanitizeWaDigits } from "@/lib/sanitize";
+
 /**
  * إعدادات الموقع المركزية — بيانات الشركة وقنوات التواصل.
  * أرقام الواتساب/الهاتف placeholder لحد ما تتأكد من الأرقام الحقيقية.
@@ -33,7 +35,8 @@ export interface WaConfig {
 }
 
 export function buildWaLink(whatsapp: string, message: string): string {
-  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+  const digits = sanitizeWaDigits(whatsapp) || sanitizeWaDigits(site.whatsapp);
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildWaProductMessage(

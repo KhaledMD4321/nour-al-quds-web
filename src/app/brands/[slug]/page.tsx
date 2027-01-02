@@ -11,6 +11,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { buildWaLink } from "@/lib/site";
+import { safeExternalUrl } from "@/lib/sanitize";
 
 const LINK_ICON: Record<BrandLinkKind, typeof Globe> = {
   site: Globe,
@@ -68,6 +69,7 @@ export default async function BrandPage({
   const isExclusive = brand.name.includes("نصار");
   const waCfg = { number: site.whatsapp, defaultMessage: site.waDefaultMessage };
   const waLink = () => buildWaLink(site.whatsapp, site.waDefaultMessage);
+  const safeCatalogPdfUrl = safeExternalUrl(brand.catalog_pdf_url);
 
   return (
     <main id="main" className="flex-1">
@@ -93,13 +95,13 @@ export default async function BrandPage({
           <p>
             منتجات {brand.name} المتوفرة لدى نور القدس. اسأل عن السعر والتوافر لأي صنف عبر واتساب.
           </p>
-          {brand.catalog_pdf_url && (
+          {safeCatalogPdfUrl && (
             <a
               className="btn btn--outline btn--sm"
               style={{ marginTop: 14 }}
-              href={brand.catalog_pdf_url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={safeCatalogPdfUrl}
+              target={safeCatalogPdfUrl.startsWith("https://") ? "_blank" : undefined}
+              rel={safeCatalogPdfUrl.startsWith("https://") ? "noopener noreferrer" : undefined}
             >
               <Download aria-hidden="true" /> تحميل كتالوج {brand.name}
             </a>
@@ -181,14 +183,17 @@ export default async function BrandPage({
             {info.links.length > 0 && (
               <div className="brandabout__links">
                 {info.links.map((link, i) => {
+                  const safeUrl = safeExternalUrl(link.url);
+                  if (!safeUrl) return null;
                   const Icon = LINK_ICON[link.kind];
+                  const isHttps = safeUrl.startsWith("https://");
                   return (
                     <a
                       key={i}
                       className="btn btn--outline btn--sm"
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={safeUrl}
+                      target={isHttps ? "_blank" : undefined}
+                      rel={isHttps ? "noopener noreferrer" : undefined}
                     >
                       <Icon aria-hidden="true" /> {link.label}{" "}
                       <ExternalLink aria-hidden="true" className="ext" />

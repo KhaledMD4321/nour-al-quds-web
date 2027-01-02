@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { buildWaLink } from "@/lib/site";
 import { getSiteConfig } from "@/lib/cms";
+import { safeExternalUrl, safeJsonLd, sanitizePhoneHref } from "@/lib/sanitize";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteConfig();
@@ -17,6 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage() {
   const site = await getSiteConfig();
   const waLink = (m?: string) => buildWaLink(site.whatsapp, m ?? site.waDefaultMessage);
+  const safeMapsUrl = safeExternalUrl(site.mapsUrl);
+  const telHref = sanitizePhoneHref(site.phone);
   // LocalBusiness JSON-LD — بيانات الفرع للـ SEO المحلي
   const jsonLd = {
     "@context": "https://schema.org",
@@ -37,7 +40,7 @@ export default async function ContactPage() {
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "تواصل معنا" }]} />
@@ -58,9 +61,11 @@ export default async function ContactPage() {
                 <MapPin aria-hidden="true" />
                 <div>
                   <b>{site.location}</b>
-                  <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
-                    افتح الاتجاهات على خرائط جوجل <ExternalLink aria-hidden="true" />
-                  </a>
+                  {safeMapsUrl && (
+                    <a href={safeMapsUrl} target="_blank" rel="noopener noreferrer">
+                      افتح الاتجاهات على خرائط جوجل <ExternalLink aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </li>
               <li>
@@ -74,8 +79,8 @@ export default async function ContactPage() {
                 <Phone aria-hidden="true" />
                 <div>
                   <b>الهاتف</b>
-                  <a href={`tel:${site.phone}`} className="num" dir="ltr">
-                    {site.phoneDisplay}
+                  <a href={`tel:${telHref}`} className="num">
+                    <bdi dir="ltr">{site.phoneDisplay}</bdi>
                   </a>
                 </div>
               </li>

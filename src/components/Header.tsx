@@ -7,6 +7,7 @@ import { Phone, MapPin, Search, Menu, X, ChevronDown } from "lucide-react";
 import { WaIcon } from "./WaIcon";
 import { CatalogTree } from "./CatalogTree";
 import { site as defaults, buildWaLink } from "@/lib/site";
+import { sanitizePhoneHref } from "@/lib/sanitize";
 import type { SiteConfig } from "@/lib/cms";
 import type { StageGroup } from "@/lib/stages";
 
@@ -42,11 +43,11 @@ export function Header({
         <div className="wrap">
           <span className="topbar__tagline">{site.tagline}</span>
           <span style={{ display: "flex", gap: 16, alignItems: "center" }}>
-            <a href={`tel:${site.phone}`}>
+            <a href={`tel:${sanitizePhoneHref(site.phone)}`}>
               <Phone aria-hidden="true" />{" "}
-              <span className="num" dir="ltr">
+              <bdi className="num" dir="ltr">
                 {site.phoneDisplay}
-              </span>
+              </bdi>
             </a>
             <span className="sep">·</span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>

@@ -5,6 +5,7 @@ import { getBrands } from "@/lib/erp";
 import { getSiteConfig } from "@/lib/cms";
 import { brandHref } from "@/lib/urls";
 import { buildWaLink } from "@/lib/site";
+import { sanitizePhoneHref } from "@/lib/sanitize";
 
 const COMPANY_LINKS = [
   { label: "عن نور القدس", href: "/about" },
@@ -69,11 +70,11 @@ export async function Footer() {
                 </span>
               </li>
               <li>
-                <a className="ftr__row" href={`tel:${site.phone}`}>
+                <a className="ftr__row" href={`tel:${sanitizePhoneHref(site.phone)}`}>
                   <Phone aria-hidden="true" />{" "}
-                  <span className="num" dir="ltr">
+                  <bdi className="num" dir="ltr">
                     {site.phoneDisplay}
-                  </span>
+                  </bdi>
                 </a>
               </li>
               <li>

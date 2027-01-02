@@ -3,6 +3,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { getFaqs, getSiteConfig } from "@/lib/cms";
 import { buildWaLink } from "@/lib/site";
+import { safeJsonLd } from "@/lib/sanitize";
 
 export const revalidate = 300;
 
@@ -31,7 +32,7 @@ export default async function FaqPage() {
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb

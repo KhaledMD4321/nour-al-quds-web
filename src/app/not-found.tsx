@@ -1,8 +1,15 @@
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import { WaIcon } from "@/components/WaIcon";
-import { waLink } from "@/lib/site";
+import { getSiteConfig } from "@/lib/cms";
+import { buildWaLink } from "@/lib/site";
+import { sanitizePhoneHref } from "@/lib/sanitize";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const cfg = await getSiteConfig();
+  const waHref = buildWaLink(cfg.whatsapp, cfg.waDefaultMessage);
+  const telHref = sanitizePhoneHref(cfg.phone);
+
   return (
     <main id="main" className="flex-1 wrap">
       <div className="empty" style={{ padding: "100px 20px" }}>
@@ -12,9 +19,17 @@ export default function NotFound() {
           <Link className="btn btn--navy" href="/">
             العودة للرئيسية
           </Link>
-          <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
             <WaIcon /> تواصل عبر واتساب
           </a>
+          {telHref && (
+            <a className="btn btn--outline" href={`tel:${telHref}`}>
+              <Phone aria-hidden="true" />{" "}
+              <bdi className="num" dir="ltr">
+                {cfg.phoneDisplay}
+              </bdi>
+            </a>
+          )}
         </div>
       </div>
     </main>

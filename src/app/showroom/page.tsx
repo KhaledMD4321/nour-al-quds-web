@@ -13,6 +13,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
 import { buildWaLink } from "@/lib/site";
 import { getSiteConfig } from "@/lib/cms";
+import { safeJsonLd } from "@/lib/sanitize";
 
 export const metadata: Metadata = {
   title: "المعرض — جهّز بيتك بأمان وبسعر الجملة",
@@ -37,7 +38,7 @@ export default async function ShowroomPage() {
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb items={[{ label: "الرئيسية", href: "/" }, { label: "المعرض" }]} />

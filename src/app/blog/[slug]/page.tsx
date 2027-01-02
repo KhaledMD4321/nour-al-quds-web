@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { CalendarDays, Clock } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { WaIcon } from "@/components/WaIcon";
-import { getBlogPosts, getBlogPost } from "@/lib/cms";
-import { site, waLink } from "@/lib/site";
+import { getBlogPosts, getBlogPost, getSiteConfig } from "@/lib/cms";
+import { buildWaLink } from "@/lib/site";
+import { safeJsonLd } from "@/lib/sanitize";
 
 export const revalidate = 300;
 
@@ -36,9 +37,10 @@ export default async function BlogPostPage({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  const post = await getBlogPost(slug);
+  const [post, cfg] = await Promise.all([getBlogPost(slug), getSiteConfig()]);
   if (!post) notFound();
 
+  const waHref = buildWaLink(cfg.whatsapp, cfg.waDefaultMessage);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -46,15 +48,15 @@ export default async function BlogPostPage({
     description: post.excerpt,
     datePublished: post.date,
     inLanguage: "ar",
-    author: { "@type": "Organization", name: site.fullName },
-    publisher: { "@type": "Organization", name: site.fullName },
+    author: { "@type": "Organization", name: cfg.fullName },
+    publisher: { "@type": "Organization", name: cfg.fullName },
   };
 
   return (
     <main id="main" className="flex-1">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="wrap">
         <Breadcrumb
@@ -92,7 +94,7 @@ export default async function BlogPostPage({
               <b>محتاج مساعدة في الاختيار أو تسعيرة؟</b>
               <span>فريقنا بيرد على واتساب بالأسعار والتوافر.</span>
             </div>
-            <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
               <WaIcon /> كلمنا واتساب
             </a>
           </div>
