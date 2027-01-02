@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { SiteContactProvider } from "@/components/SiteContactProvider";
+import { RfqProvider } from "@/components/RfqContext";
+import { RfqTray } from "@/components/RfqTray";
 import { getCatalogByStage } from "@/lib/erp";
 import { getSiteConfig } from "@/lib/cms";
 import { site, buildWaLink } from "@/lib/site";
@@ -83,12 +85,15 @@ export default async function RootLayout({
             location: cfg.location,
           }}
         >
-          {/* أول عنصر يوصله الكيبورد — يتخطّى القائمة كلها للمحتوى مباشرة */}
-          <a className="skip-link" href="#main">تخطّي إلى المحتوى</a>
-          <Header catalog={catalog} site={cfg} />
-          {children}
-          <Footer />
-          <WhatsAppFab href={buildWaLink(cfg.whatsapp, cfg.waDefaultMessage)} />
+          <RfqProvider>
+            {/* أول عنصر يوصله الكيبورد — يتخطّى القائمة كلها للمحتوى مباشرة */}
+            <a className="skip-link" href="#main">تخطّي إلى المحتوى</a>
+            <Header catalog={catalog} site={cfg} />
+            {children}
+            <Footer />
+            <WhatsAppFab href={buildWaLink(cfg.whatsapp, cfg.waDefaultMessage)} />
+            <RfqTray />
+          </RfqProvider>
         </SiteContactProvider>
       </body>
     </html>
